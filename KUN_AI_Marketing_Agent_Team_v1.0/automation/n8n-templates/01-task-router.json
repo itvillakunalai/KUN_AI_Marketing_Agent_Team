@@ -1,0 +1,11 @@
+{
+  "name":"KUN-01 Task Router",
+  "nodes":[
+    {"parameters":{"httpMethod":"POST","path":"kun-ai-marketing/task","responseMode":"responseNode"},"id":"webhook","name":"Receive Task","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[0,0]},
+    {"parameters":{"jsCode":"const x=$json.body||$json; const req=['task_id','run_id','project_id','campaign_id','stage','objective']; const missing=req.filter(k=>!x[k]); if(missing.length) return [{json:{ok:false,status:'BLOCKED_MISSING_DATA',missing}}]; return [{json:{...x,received_at:new Date().toISOString(),ok:true}}];"},"id":"validate","name":"Validate Envelope","type":"n8n-nodes-base.code","typeVersion":2,"position":[220,0]},
+    {"parameters":{"rules":{"values":[{"conditions":{"options":{"caseSensitive":true},"conditions":[{"leftValue":"={{$json.ok}}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}]},"renameOutput":true,"outputKey":"valid"}]},"options":{"fallbackOutput":"extra"}},"id":"route","name":"Valid?","type":"n8n-nodes-base.switch","typeVersion":3.2,"position":[440,0]},
+    {"parameters":{"respondWith":"json","responseBody":"={{$json}}","options":{}},"id":"respond","name":"Acknowledge","type":"n8n-nodes-base.respondToWebhook","typeVersion":1.4,"position":[680,0]}
+  ],
+  "connections":{"Receive Task":{"main":[[{"node":"Validate Envelope","type":"main","index":0}]]},"Validate Envelope":{"main":[[{"node":"Valid?","type":"main","index":0}]]},"Valid?":{"main":[[{"node":"Acknowledge","type":"main","index":0}],[{"node":"Acknowledge","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},"active":false,"versionId":"00000000-0000-4000-8000-000000000001"
+}

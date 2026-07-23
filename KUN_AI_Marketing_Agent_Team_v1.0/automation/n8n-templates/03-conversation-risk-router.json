@@ -1,0 +1,10 @@
+{
+  "name":"KUN-03 Conversation Risk Router",
+  "nodes":[
+    {"parameters":{"httpMethod":"POST","path":"kun-ai-marketing/conversation","responseMode":"responseNode"},"id":"webhook","name":"Receive Conversation","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[0,0]},
+    {"parameters":{"jsCode":"const x=$json.body||$json; const red=/(สัญญา|รับประกัน|ผลตอบแทน|buyback|ฟ้อง|ข้อมูลรั่ว|ลบข้อมูล|สื่อมวลชน)/i.test(x.text||''); return [{json:{...x,risk_level:red?'RED':'UNCLASSIFIED',auto_reply_allowed:false,received_at:new Date().toISOString()}}];"},"id":"precheck","name":"Hard Risk Precheck","type":"n8n-nodes-base.code","typeVersion":2,"position":[240,0]},
+    {"parameters":{"respondWith":"json","responseBody":"={{$json}}","options":{}},"id":"respond","name":"Queue For Agent","type":"n8n-nodes-base.respondToWebhook","typeVersion":1.4,"position":[480,0]}
+  ],
+  "connections":{"Receive Conversation":{"main":[[{"node":"Hard Risk Precheck","type":"main","index":0}]]},"Hard Risk Precheck":{"main":[[{"node":"Queue For Agent","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},"active":false,"versionId":"00000000-0000-4000-8000-000000000003"
+}

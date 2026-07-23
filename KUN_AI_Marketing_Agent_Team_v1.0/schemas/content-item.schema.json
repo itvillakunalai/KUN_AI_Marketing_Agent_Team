@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"KUN Content Item","type":"object","additionalProperties":true,
+  "required":["content_id","campaign_id","project_id","channel","objective","persona","proposition","copy","asset_brief","source_refs","risk_level","approval_status"],
+  "properties":{"content_id":{"type":"string"},"campaign_id":{"type":"string"},"project_id":{"type":"string"},"channel":{"type":"string"},"objective":{"type":"string"},"persona":{"type":"string"},"proposition":{"type":"string"},"copy":{"type":"object"},"asset_brief":{"type":"object"},"source_refs":{"type":"array"},"risk_level":{"enum":["GREEN","AMBER","RED"]},"approval_status":{"enum":["DRAFT","AI_QA","NEEDS_REVISION","WAITING_APPROVAL","APPROVED","REJECTED","SCHEDULED","PUBLISHED","MEASURED"]},"scheduled_at":{"type":["string","null"]},"post_id":{"type":["string","null"]}}
+}

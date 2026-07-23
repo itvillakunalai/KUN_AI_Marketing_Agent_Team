@@ -1,0 +1,10 @@
+{
+  "name":"KUN-02 Human Approval Gate",
+  "nodes":[
+    {"parameters":{"httpMethod":"POST","path":"kun-ai-marketing/approval","responseMode":"responseNode"},"id":"webhook","name":"Approval Callback","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[0,0]},
+    {"parameters":{"jsCode":"const x=$json.body||$json; const allowed=['APPROVED','REVISE','REJECTED']; const ok=x.approver_id&&x.content_id&&x.content_hash&&allowed.includes(x.decision); return [{json:{...x,ok,approval_at:new Date().toISOString(),status:ok?x.decision:'BLOCKED_APPROVAL'}}];"},"id":"check","name":"Validate Decision","type":"n8n-nodes-base.code","typeVersion":2,"position":[240,0]},
+    {"parameters":{"respondWith":"json","responseBody":"={{$json}}","options":{}},"id":"respond","name":"Return Decision","type":"n8n-nodes-base.respondToWebhook","typeVersion":1.4,"position":[480,0]}
+  ],
+  "connections":{"Approval Callback":{"main":[[{"node":"Validate Decision","type":"main","index":0}]]},"Validate Decision":{"main":[[{"node":"Return Decision","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},"active":false,"versionId":"00000000-0000-4000-8000-000000000002"
+}

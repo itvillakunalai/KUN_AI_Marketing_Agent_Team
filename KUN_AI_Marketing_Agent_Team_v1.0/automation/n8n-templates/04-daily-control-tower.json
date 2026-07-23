@@ -1,0 +1,9 @@
+{
+  "name":"KUN-04 Daily 09-00 Control Tower",
+  "nodes":[
+    {"parameters":{"rule":{"interval":[{"triggerAtHour":9,"triggerAtMinute":0}]}},"id":"schedule","name":"Daily 09:00","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.2,"position":[0,0]},
+    {"parameters":{"assignments":{"assignments":[{"id":"window","name":"report_window","value":"yesterday","type":"string"},{"id":"tz","name":"timezone","value":"Asia/Bangkok","type":"string"},{"id":"status","name":"status","value":"NEEDS_DATA_CONNECTORS","type":"string"}]},"options":{}},"id":"build","name":"Build Report Request","type":"n8n-nodes-base.set","typeVersion":3.4,"position":[240,0]}
+  ],
+  "connections":{"Daily 09:00":{"main":[[{"node":"Build Report Request","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1","timezone":"Asia/Bangkok"},"active":false,"versionId":"00000000-0000-4000-8000-000000000004"
+}

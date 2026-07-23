@@ -1,0 +1,10 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"KUN Marketing Task Envelope","type":"object","additionalProperties":true,
+  "required":["task_id","run_id","project_id","campaign_id","stage","objective","status","risk_level","input_refs","deliverables","approvals_required","handoff_to","next_action","created_at"],
+  "properties":{
+    "task_id":{"type":"string","minLength":1},"run_id":{"type":"string","minLength":1},"project_id":{"type":"string","minLength":1},"campaign_id":{"type":"string"},"stage":{"type":"string"},"objective":{"type":"string"},
+    "status":{"enum":["READY","NEEDS_APPROVAL","NEEDS_REVISION","BLOCKED_MISSING_DATA","BLOCKED_RISK","COMPLETED","FAILED_RETRYABLE","FAILED_FINAL"]},
+    "risk_level":{"enum":["GREEN","AMBER","RED"]},"input_refs":{"type":"array"},"deliverables":{"type":"array"},"approvals_required":{"type":"array"},"handoff_to":{"type":["string","null"]},"next_action":{"type":"string"},"created_at":{"type":"string","format":"date-time"}
+  }
+}

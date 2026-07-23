@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.homenayoo.com)",
+      "WebFetch(domain:thinkofliving.com)",
+      "WebFetch(domain:www.ddproperty.com)",
+      "WebFetch(domain:pantip.com)",
+      "WebFetch(domain:www.home.co.th)"
+    ]
+  }
+}

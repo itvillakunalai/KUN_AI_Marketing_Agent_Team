@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"KUN Lead Handoff","type":"object","additionalProperties":true,
+  "required":["lead_id","source","consent_source","consent_at","project_interest","intent","lead_score","owner","next_action","next_action_at","risk_level"],
+  "properties":{"lead_id":{"type":"string"},"source":{"type":"string"},"consent_source":{"type":"string"},"consent_at":{"type":"string","format":"date-time"},"project_interest":{"type":"string"},"intent":{"type":"string"},"lead_score":{"type":"number","minimum":0,"maximum":100},"owner":{"type":"string"},"next_action":{"type":"string"},"next_action_at":{"type":"string","format":"date-time"},"crm_id":{"type":["string","null"]},"risk_level":{"enum":["GREEN","AMBER","RED"]}}
+}

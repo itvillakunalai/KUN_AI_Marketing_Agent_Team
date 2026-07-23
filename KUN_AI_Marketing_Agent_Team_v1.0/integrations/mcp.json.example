@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kun-marketing-gateway": {
+      "type": "http",
+      "url": "https://automation.example.com/mcp",
+      "headers": {"Authorization": "Bearer ${KUN_MCP_TOKEN}"}
+    }
+  }
+}

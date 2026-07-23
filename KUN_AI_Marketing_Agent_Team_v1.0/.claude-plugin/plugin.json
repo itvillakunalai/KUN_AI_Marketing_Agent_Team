@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "kun-ai-marketing",
+  "displayName": "KUN AI Marketing Agent Team",
+  "version": "1.0.0",
+  "description": "Controlled multi-agent marketing loop for KUN and Navara projects",
+  "author": {"name": "KUN AI Marketing Command Center"},
+  "keywords": ["marketing", "content", "social", "leads", "KUN", "Navara"],
+  "defaultEnabled": false
+}
